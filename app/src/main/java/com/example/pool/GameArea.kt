@@ -1,0 +1,94 @@
+package com.example.pool
+
+import android.R
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlin.math.roundToInt
+
+@Composable
+fun GameArea(
+    gameUiState: GameState = GameState(),
+    gameViewModel: GameViewModel = viewModel(),
+    modifier: Modifier = Modifier
+) {
+
+    var gameState by remember {
+        mutableStateOf(GameState())
+    }
+
+    Text(
+        text = "${gameState.cueHeadPosition.x}, ${gameState.cueHeadPosition.y}"
+    )
+    //The entire screen
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        //The playing area
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.7f)
+                .fillMaxHeight(0.6f)
+                .border(width = 2.dp, color = Color.Black)
+                .background(color = Color.Yellow)
+        ) {
+            //Test ball
+            Box(
+                modifier = Modifier
+                    .offset {
+                        IntOffset(
+                            gameState.cueHeadPosition.x.roundToInt(),
+                            gameState.cueHeadPosition.y.roundToInt()
+                        )
+                    }
+                    .clip(shape = CircleShape)
+                    .size(20.dp)
+                    .background(color = Color.Red)
+                    .align(Alignment.TopStart)
+                    .pointerInput(Unit) {
+                        detectDragGestures { _, dragAmount ->
+                            gameState = gameState.copy(
+                                cueHeadPosition = Offset(
+                                    gameState.cueHeadPosition.x + dragAmount.x,
+                                    gameState.cueHeadPosition.y + dragAmount.y
+                                )
+                            )
+                        }
+                    }
+            )
+        }
+    }
+}
