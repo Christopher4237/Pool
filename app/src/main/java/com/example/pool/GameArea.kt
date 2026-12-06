@@ -35,6 +35,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlin.math.pow
 import kotlin.math.roundToInt
 
 @Composable
@@ -81,12 +82,18 @@ fun GameArea(
                     .align(Alignment.TopStart)
                     .pointerInput(Unit) {
                         detectDragGestures { _, dragAmount ->
-                            gameState = gameState.copy(
-                                cueHeadPosition = Offset(
-                                    gameState.cueHeadPosition.x + dragAmount.x,
-                                    gameState.cueHeadPosition.y + dragAmount.y
+                            if(
+                                (gameState.cueHeadPosition.x + dragAmount.x - (gameState.cueTailPosition.x)).pow(2) +
+                                (gameState.cueHeadPosition.y + dragAmount.y - (gameState.cueTailPosition.y)).pow(2)
+                                < 600.toDouble().pow(2)
+                            ) {
+                                gameState = gameState.copy(
+                                    cueHeadPosition = Offset(
+                                        gameState.cueHeadPosition.x + dragAmount.x,
+                                        gameState.cueHeadPosition.y + dragAmount.y
+                                    )
                                 )
-                            )
+                            }
                         }
                     }
             )
@@ -106,12 +113,18 @@ fun GameArea(
                     .align(Alignment.TopStart)
                     .pointerInput(Unit) {
                         detectDragGestures { _, dragAmount ->
-                            gameState = gameState.copy(
-                                cueTailPosition = Offset(
-                                    gameState.cueTailPosition.x + dragAmount.x,
-                                    gameState.cueTailPosition.y + dragAmount.y
+                            if(
+                                (gameState.cueTailPosition.x + dragAmount.x - (gameState.cueHeadPosition.x)).pow(2) +
+                                (gameState.cueTailPosition.y + dragAmount.y - (gameState.cueHeadPosition.y)).pow(2)
+                                < 600.toDouble().pow(2)
+                            ) {
+                                gameState = gameState.copy(
+                                    cueTailPosition = Offset(
+                                        gameState.cueTailPosition.x + dragAmount.x,
+                                        gameState.cueTailPosition.y + dragAmount.y
+                                    )
                                 )
-                            )
+                            }
                         }
                     }
             )
