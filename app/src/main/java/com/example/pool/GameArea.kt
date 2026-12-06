@@ -39,8 +39,6 @@ import kotlin.math.roundToInt
 
 @Composable
 fun GameArea(
-    gameUiState: GameState = GameState(),
-    gameViewModel: GameViewModel = viewModel(),
     modifier: Modifier = Modifier
 ) {
 
@@ -50,6 +48,9 @@ fun GameArea(
 
     Text(
         text = "${gameState.cueHeadPosition.x}, ${gameState.cueHeadPosition.y}"
+    )
+    Text(
+        text = "${gameState.cueTailPosition.x}, ${gameState.cueTailPosition.y}"
     )
     //The entire screen
     Box(
@@ -84,6 +85,31 @@ fun GameArea(
                                 cueHeadPosition = Offset(
                                     gameState.cueHeadPosition.x + dragAmount.x,
                                     gameState.cueHeadPosition.y + dragAmount.y
+                                )
+                            )
+                        }
+                    }
+            )
+
+            //Test ball 2
+            Box(
+                modifier = Modifier
+                    .offset {
+                        IntOffset(
+                            gameState.cueTailPosition.x.roundToInt(),
+                            gameState.cueTailPosition.y.roundToInt()
+                        )
+                    }
+                    .clip(shape = CircleShape)
+                    .size(20.dp)
+                    .background(color = Color.Blue)
+                    .align(Alignment.TopStart)
+                    .pointerInput(Unit) {
+                        detectDragGestures { _, dragAmount ->
+                            gameState = gameState.copy(
+                                cueTailPosition = Offset(
+                                    gameState.cueTailPosition.x + dragAmount.x,
+                                    gameState.cueTailPosition.y + dragAmount.y
                                 )
                             )
                         }
