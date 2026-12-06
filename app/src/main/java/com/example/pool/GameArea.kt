@@ -1,6 +1,7 @@
 package com.example.pool
 
 import android.R
+import android.graphics.Point
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -70,6 +71,7 @@ fun GameArea(
             //Test ball
             Box(
                 modifier = Modifier
+                    .absoluteOffset(x = (-10).dp, y = (-10).dp)
                     .offset {
                         IntOffset(
                             gameState.cueHeadPosition.x.roundToInt(),
@@ -79,7 +81,6 @@ fun GameArea(
                     .clip(shape = CircleShape)
                     .size(20.dp)
                     .background(color = Color.Red)
-                    .align(Alignment.TopStart)
                     .pointerInput(Unit) {
                         detectDragGestures { _, dragAmount ->
                             if(
@@ -101,6 +102,7 @@ fun GameArea(
             //Test ball 2
             Box(
                 modifier = Modifier
+                    .absoluteOffset(x = (-10).dp, y = (-10).dp)
                     .offset {
                         IntOffset(
                             gameState.cueTailPosition.x.roundToInt(),
@@ -110,7 +112,6 @@ fun GameArea(
                     .clip(shape = CircleShape)
                     .size(20.dp)
                     .background(color = Color.Blue)
-                    .align(Alignment.TopStart)
                     .pointerInput(Unit) {
                         detectDragGestures { _, dragAmount ->
                             if(
@@ -127,6 +128,11 @@ fun GameArea(
                             }
                         }
                     }
+            )
+
+            Line(
+                start = Point(gameState.cueTailPosition.x.toInt(), gameState.cueTailPosition.y.toInt()),
+                end = Point(gameState.cueHeadPosition.x.toInt(), gameState.cueHeadPosition.y.toInt()),
             )
         }
     }
