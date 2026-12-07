@@ -12,16 +12,18 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun Line(
     start: Point,
-    end: Point
+    end: Point,
+    color: Color,
+    modifier: Modifier = Modifier
 ) {
     Canvas(
-        modifier = Modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize()
     ) {
         drawLine(
-            color = Color.Black,
+            color = color,
             start = Offset(start.x.toFloat(), start.y.toFloat()),
             end = Offset(end.x.toFloat(), end.y.toFloat()),
-            strokeWidth = 4f
+            strokeWidth = 15f
         )
     }
 }

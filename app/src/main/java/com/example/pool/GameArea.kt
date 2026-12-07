@@ -41,6 +41,7 @@ import kotlin.math.roundToInt
 
 @Composable
 fun GameArea(
+    gameViewModel: GameViewModel = GameViewModel(),
     modifier: Modifier = Modifier
 ) {
 
@@ -48,12 +49,21 @@ fun GameArea(
         mutableStateOf(GameState())
     }
 
+    var enabled by remember {
+        mutableStateOf(true)
+    }
+    /*
     Text(
         text = "${gameState.cueHeadPosition.x}, ${gameState.cueHeadPosition.y}"
     )
     Text(
         text = "${gameState.cueTailPosition.x}, ${gameState.cueTailPosition.y}"
     )
+
+    Text(
+        text = enabled.toString()
+    )
+    */
     //The entire screen
     Box(
         contentAlignment = Alignment.Center,
@@ -133,6 +143,16 @@ fun GameArea(
             Line(
                 start = Point(gameState.cueTailPosition.x.toInt(), gameState.cueTailPosition.y.toInt()),
                 end = Point(gameState.cueHeadPosition.x.toInt(), gameState.cueHeadPosition.y.toInt()),
+                modifier = Modifier
+                    //replace with pointer input and detect drag gestures
+                    .clickable {
+                        enabled = !enabled
+                    },
+                color = if(enabled) {
+                    Color.Black
+                } else {
+                    Color.Red
+                },
             )
         }
     }
