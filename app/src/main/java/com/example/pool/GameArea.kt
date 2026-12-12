@@ -39,6 +39,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
+
+
+
+//NEXT STEPS:
+
+//1. SET UP BUTTONS TO LOCK IN POSITION OF CUE HEAD AND CUE TAIL
+//2. SET UP DRAG GESTURES FOR PULL OF CUE
 @Composable
 fun GameArea(
     gameViewModel: GameViewModel = GameViewModel(),
